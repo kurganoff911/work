@@ -51,11 +51,20 @@ function checkRows() {
       return;
     }
 
-    // network-6: скрываем при блокировке (Ethernet)
-    if (/^network-6/.test(select.id) && select.disabled) {
-      row.style.display = 'none';
-      row.style.removeProperty('background-color');
-      return;
+    // network-6: скрываем если disabled или пустой
+    if (/^network-6/.test(select.id)) {
+      if (select.disabled) {
+        row.style.display = 'none';
+        row.style.removeProperty('background-color');
+        return;
+      }
+      // Если enabled — проверяем значение
+      const selectedValue = getSelectedText(select);
+      if (!selectedValue || selectedValue.trim() === '') {
+        row.style.display = 'none';
+        row.style.removeProperty('background-color');
+        return;
+      }
     }
 
     // controller-4: скрываем если controller-1 = "Удалить"

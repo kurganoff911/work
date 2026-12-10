@@ -7,6 +7,20 @@ let currentPreset = getStorageValue('currentPreset', 'R220G3');
 let row85Ref = null;
 
 /**
+ * Найти строку select-85 по тексту первой ячейки
+ */
+function findRow85() {
+  const rows = document.querySelectorAll('#dataTable > tbody > tr');
+  for (let i = 0; i < rows.length; i++) {
+    const firstCell = rows[i].querySelector('td:first-child');
+    if (firstCell && firstCell.textContent.trim() === 'Требования к функциям графического контроллера') {
+      return rows[i];
+    }
+  }
+  return null;
+}
+
+/**
  * Применить пресет
  * @param {string} presetName - имя пресета
  */
@@ -22,11 +36,10 @@ function applyPreset(presetName) {
       return res.json();
     })
     .then(presetOptions => {
-      // Находим строку select-85 ДО замены select на span
-      const select85Before = document.getElementById('select-85');
-      row85Ref = select85Before ? select85Before.closest('tr') : null;
-
       updateSelects(presetOptions);
+
+      // Находим строку select-85 ПОСЛЕ заполнения селектов
+      row85Ref = findRow85();
 
       // Применяем подсказки из пресета
       applyHints(presetOptions.hints || {});
@@ -37,8 +50,8 @@ function applyPreset(presetName) {
       // Настраиваем слушатели для динамического применения правил
       setupRuleListeners(presetOptions.rules || {});
 
-      // Инициализация: запускаем обработчики для "Удалить"
-      ['gpu-1', 'hba-1', 'controller-3'].forEach(id => {
+      // Инициализация: запускаем обработчики для "Удалить" и зависимостей
+      ['gpu-1', 'hba-1', 'controller-3', 'network-2'].forEach(id => {
         const el = getElement(id);
         if (el) el.dispatchEvent(new Event('change'));
       });

@@ -33,6 +33,23 @@ function cloneDrives() {
         cell.innerHTML = replaceTypeInText(cell.innerHTML, type);
       });
 
+      // Копируем опции из базовых селектов
+      const clonedSelects = clone.querySelectorAll('select');
+      clonedSelects.forEach(clonedSelect => {
+        const parts = clonedSelect.id.split('-');
+        const baseIndex = parseInt(parts[1]);
+        const baseSelect = getElement(`drive-${baseIndex}`);
+        if (baseSelect) {
+          for (let i = 0; i < baseSelect.options.length; i++) {
+            const opt = document.createElement('option');
+            opt.value = baseSelect.options[i].value;
+            opt.textContent = baseSelect.options[i].text;
+            clonedSelect.appendChild(opt);
+          }
+          applySingleLongOption(clonedSelect);
+        }
+      });
+
       container.appendChild(clone);
     });
   }
@@ -98,6 +115,23 @@ function cloneNetworks() {
       const cells = clone.querySelectorAll('td');
       cells.forEach(cell => {
         cell.innerHTML = replaceTypeInTextCaseInsensitive(cell.innerHTML, type);
+      });
+
+      // Копируем опции из базовых селектов
+      const clonedSelects = clone.querySelectorAll('select');
+      clonedSelects.forEach(clonedSelect => {
+        const parts = clonedSelect.id.split('-');
+        const baseIndex = parseInt(parts[1]);
+        const baseSelect = getElement(`network-${baseIndex}`);
+        if (baseSelect) {
+          for (let i = 0; i < baseSelect.options.length; i++) {
+            const opt = document.createElement('option');
+            opt.value = baseSelect.options[i].value;
+            opt.textContent = baseSelect.options[i].text;
+            clonedSelect.appendChild(opt);
+          }
+          applySingleLongOption(clonedSelect);
+        }
       });
 
       container.appendChild(clone);
