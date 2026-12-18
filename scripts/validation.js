@@ -126,7 +126,7 @@ function handleDeleteRule(triggerId, excludeKeys) {
 }
 
 /**
- * Обработчик controller-1: скрывает controller-4 если "Удалить", иначе блокирует
+ * Обработчик controller-1: скрывает controller-4 если "Удалить"
  */
 function handleController1Delete() {
   const controller1 = getElement('controller-1');
@@ -144,12 +144,11 @@ function handleController1Delete() {
       row.style.removeProperty('background-color');
     }
   } else {
-    // controller-1 ≠ "Удалить" → блокируем controller-4 (зелёный), но сохраняем значение
-    controller4.disabled = true;
+    // controller-1 ≠ "Удалить" → показываем controller-4
     const row = controller4.closest('tr');
     if (row) {
       row.style.display = '';
-      row.style.backgroundColor = CONFIG.STYLES.DISABLED_ROW;
+      row.style.removeProperty('background-color');
     }
   }
 
