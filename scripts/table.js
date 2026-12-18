@@ -78,9 +78,9 @@ function checkRows() {
           return;
         }
       }
-      // controller-4 ≠ "Удалить" → показываем и подсвечиваем зелёным
+      // controller-4 ≠ "Удалить" → показываем без фона
       row.style.display = '';
-      row.style.backgroundColor = CONFIG.STYLES.DISABLED_ROW;
+      row.style.removeProperty('background-color');
       return;
     }
 
