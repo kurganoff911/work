@@ -22,9 +22,11 @@ function resetPage() {
   if (driveContainer) removeClones(driveContainer);
   if (networkContainer) removeClones(networkContainer);
 
-  // Сбрасываем ВСЕ селекты на странице
+  // Полностью очищаем ВСЕ селекты (удаляем старые опции)
   const allSelects = document.querySelectorAll('select');
   allSelects.forEach(select => {
+    if (select.id === CONFIG.ELEMENTS.PRESET_SELECTOR) return;
+    select.innerHTML = '';
     select.value = '';
     select.disabled = false;
   });
