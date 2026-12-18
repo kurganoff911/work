@@ -22,8 +22,8 @@ function resetPage() {
   if (driveContainer) removeClones(driveContainer);
   if (networkContainer) removeClones(networkContainer);
 
-  // Сбрасываем все селекты в таблице
-  const allSelects = document.querySelectorAll('#dataTable select');
+  // Сбрасываем ВСЕ селекты на странице
+  const allSelects = document.querySelectorAll('select');
   allSelects.forEach(select => {
     select.value = '';
     select.disabled = false;
