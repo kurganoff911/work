@@ -7,6 +7,50 @@ let currentPreset = getStorageValue('currentPreset', 'R220G3');
 let row85Ref = null;
 
 /**
+ * Очистить все значения перед загрузкой нового пресета
+ */
+function resetPage() {
+  // Сбрасываем drive/network count
+  const driveCount = getElement(CONFIG.ELEMENTS.DRIVE_COUNT);
+  const networkCount = getElement(CONFIG.ELEMENTS.NETWORK_COUNT);
+  if (driveCount) driveCount.value = '0';
+  if (networkCount) networkCount.value = '1';
+
+  // Удаляем все клоны
+  const driveContainer = getElement(CONFIG.ELEMENTS.DRIVE_CONTAINER);
+  const networkContainer = getElement(CONFIG.ELEMENTS.NETWORK_CONTAINER);
+  if (driveContainer) removeClones(driveContainer);
+  if (networkContainer) removeClones(networkContainer);
+
+  // Сбрасываем все селекты в таблице
+  const allSelects = document.querySelectorAll('#dataTable select');
+  allSelects.forEach(select => {
+    select.value = '';
+    select.disabled = false;
+  });
+
+  // Сбрасываем скрытые строки
+  const allRows = document.querySelectorAll('#dataTable tbody tr');
+  allRows.forEach(row => {
+    row.style.display = '';
+    row.style.removeProperty('background-color');
+  });
+
+  // Сбрасываем select-85
+  row85Ref = null;
+
+  // Сбрасываем корзину
+  const lffRadio = getElement('lffRadio');
+  if (lffRadio) lffRadio.checked = true;
+
+  // Очищаем артикул и количество
+  const articleInput = getElement('articleInput');
+  const quantityInput = getElement('quantityInput');
+  if (articleInput) articleInput.value = '';
+  if (quantityInput) quantityInput.value = '1';
+}
+
+/**
  * Найти строку select-85 по тексту первой ячейки
  */
 function findRow85() {
@@ -26,6 +70,9 @@ function findRow85() {
  */
 function applyPreset(presetName) {
   removeStorageValue('currentPreset');
+
+  // Очищаем предыдущие значения
+  resetPage();
 
   // Загружаем специфичный пресет
   const presetFile = CONFIG.PRESET_FILES[presetName];
