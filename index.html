@@ -13,18 +13,28 @@
   <body>
     <header>
       <nav class="container head_container">
-        <label for="presetSelector">Выбор оборудования:</label>
-        <select id="presetSelector">
-          <option value="R220G3" selected>R220 Gen3</option>
-          <option value="4208">G4208P</option>
-          <option value="R220G2">R220 Gen2</option>
-        </select>
+        <div class="header_row">
+          <label for="presetSelector">Сервер:</label>
+          <select id="presetSelector">
+            <option value="R220G3" selected>R220 Gen3</option>
+            <option value="4208">G4208P</option>
+            <option value="R220G2">R220 Gen2</option>
+          </select>
+        </div>
+        <div class="header_row">
+          <label for="articleInput">Артикул:</label>
+          <input type="text" id="articleInput" class="header_input" placeholder="Введите артикул">
+        </div>
+        <div class="header_row">
+          <label for="quantityInput">Количество:</label>
+          <input type="number" id="quantityInput" class="header_input" min="1" value="1">
+        </div>
       </nav>
     </header>
     <main>
        <!-- Выбор пресета -->
     <section class="container select_options">
-      <h1>Таблица с данными</h1>
+      <h1>Таблица характеристик</h1>
       <div class="container inputs_box">
         <div class="inputs_unit">
           <label for="driveCount">Количество типов накопителей:</label>

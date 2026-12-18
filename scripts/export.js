@@ -3,6 +3,30 @@
 // Примечания (загружаются из notes.json)
 let NOTE_TEXTS = {};
 
+/**
+ * Собрать данные из header (артикул, количество, сервер)
+ * @returns {string[][]} массив данных
+ */
+function collectHeaderData() {
+  const article = getElement('articleInput');
+  const quantity = getElement('quantityInput');
+  const presetSelector = getElement('presetSelector');
+  const result = [];
+
+  if (presetSelector) {
+    const selectedOption = presetSelector.options[presetSelector.selectedIndex];
+    result.push(['Сервер', selectedOption.text, '']);
+  }
+  if (article && article.value.trim()) {
+    result.push(['Артикул', article.value.trim(), '']);
+  }
+  if (quantity && quantity.value.trim()) {
+    result.push(['Количество', quantity.value.trim(), 'шт']);
+  }
+
+  return result;
+}
+
 // ============================================
 // ЭКСПОРТ В EXCEL
 // ============================================
@@ -12,19 +36,28 @@ let NOTE_TEXTS = {};
  */
 function exportToExcel() {
   const data = collectTableData();
+  const headerData = collectHeaderData();
 
   // Создаём workbook
   const workbook = new ExcelJS.Workbook();
   const worksheet = workbook.addWorksheet('Таблица');
 
-  // Заголовки
+  // === Заголовки ===
   worksheet.columns = [
     { header: 'Наименование характеристики', key: 'name', width: 50 },
     { header: 'Значение характеристики', key: 'value', width: 30 },
     { header: 'Единица измерения характеристики', key: 'unit', width: 30 }
   ];
 
-  // Данные
+  // === Таблица header (Сервер, Артикул, Количество) ===
+  headerData.forEach(row => {
+    worksheet.addRow({ name: row[0], value: row[1], unit: row[2] });
+  });
+
+  // Пустая строка-разделитель
+  worksheet.addRow({ name: '', value: '', unit: '' });
+
+  // === Основная таблица ===
   data.forEach(row => {
     worksheet.addRow({ name: row[0], value: row[1], unit: row[2] });
   });
@@ -132,9 +165,10 @@ function exportToWord() {
     WidthType, AlignmentType, BorderStyle, Paragraph, TextRun
   } = docxLib;
 
+  const headerData = collectHeaderData();
   const data = collectTableData();
 
-  // Создаём таблицу
+  // Создаём таблицы
   const borderStyle = {
     top: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
     bottom: { style: BorderStyle.SINGLE, size: 4, color: '000000' },
@@ -142,18 +176,21 @@ function exportToWord() {
     right: { style: BorderStyle.SINGLE, size: 4, color: '000000' }
   };
 
-  const rowsDoc = createWordTableRows(data, borderStyle, {
+  const headerRows = createWordTableRows(headerData, borderStyle, {
     TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType
   });
-  const noteParagraphs = createNoteParagraphs({ Paragraph, TextRun });
+  const mainRows = createWordTableRows(data, borderStyle, {
+    TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType
+  });
 
   // Создаём документ
   const doc = new Document({
     sections: [{
       properties: {},
       children: [
-        new Table({ rows: rowsDoc, width: { size: 6420, type: WidthType.DXA } }),
-        ...noteParagraphs
+        new Table({ rows: headerRows, width: { size: 6420, type: WidthType.DXA } }),
+        new Paragraph({ children: [] }),
+        new Table({ rows: mainRows, width: { size: 6420, type: WidthType.DXA } })
       ]
     }]
   });
