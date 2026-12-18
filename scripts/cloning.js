@@ -40,6 +40,7 @@ function cloneDrives() {
         const baseIndex = parseInt(parts[1]);
         const baseSelect = getElement(`drive-${baseIndex}`);
         if (baseSelect) {
+          clonedSelect.innerHTML = '';
           for (let i = 0; i < baseSelect.options.length; i++) {
             const opt = document.createElement('option');
             opt.value = baseSelect.options[i].value;
@@ -124,6 +125,7 @@ function cloneNetworks() {
         const baseIndex = parseInt(parts[1]);
         const baseSelect = getElement(`network-${baseIndex}`);
         if (baseSelect) {
+          clonedSelect.innerHTML = '';
           for (let i = 0; i < baseSelect.options.length; i++) {
             const opt = document.createElement('option');
             opt.value = baseSelect.options[i].value;
