@@ -179,7 +179,7 @@ function exportToWord() {
   const headerRows = createWordTableRows(headerData, borderStyle, {
     TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType
   });
-  const mainRows = createWordTableRows(data, borderStyle, {
+  const mainRows = createWordTableMainRows(data, borderStyle, {
     TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType
   });
 
@@ -207,6 +207,53 @@ function exportToWord() {
  * @returns {Array} массив строк
  */
 function createWordTableRows(data, borderStyle, docx) {
+  const { TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType } = docx;
+  const rowsDoc = [];
+
+  // Данные
+  data.forEach(row => {
+    const dataRow = new TableRow({
+      children: [
+        new TableCell({
+          children: [new Paragraph({
+            children: [new TextRun({ text: row[0], wrap: true })],
+            alignment: AlignmentType.LEFT
+          })],
+          borders: borderStyle,
+          width: { size: 4040, type: WidthType.DXA }
+        }),
+        new TableCell({
+          children: [new Paragraph({
+            children: [new TextRun({ text: row[1] })],
+            alignment: AlignmentType.CENTER
+          })],
+          borders: borderStyle,
+          width: { size: 2890, type: WidthType.DXA }
+        }),
+        new TableCell({
+          children: [new Paragraph({
+            children: [new TextRun({ text: row[2] })],
+            alignment: AlignmentType.CENTER
+          })],
+          borders: borderStyle,
+          width: { size: 1490, type: WidthType.DXA }
+        })
+      ]
+    });
+    rowsDoc.push(dataRow);
+  });
+
+  return rowsDoc;
+}
+
+/**
+ * Создать строки основной таблицы для Word (с заголовком)
+ * @param {string[][]} data - данные
+ * @param {Object} borderStyle - стиль границ
+ * @param {Object} docx - объекты docx
+ * @returns {Array} массив строк
+ */
+function createWordTableMainRows(data, borderStyle, docx) {
   const { TableRow, TableCell, Paragraph, TextRun, AlignmentType, WidthType } = docx;
   const rowsDoc = [];
 
